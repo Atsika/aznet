@@ -18,8 +18,9 @@ The listener uses account credentials to provision resources and issue SAS token
 | Blob | Add/Create/Write / Read/List | Same container SAS for both: Read/List/Add/Create/Write |
 | Queue | Add / Read | Add / Read/Process |
 | Table | Add / Read | Add / Read/Delete |
+| Files | Share Create/Write / Share Read | File Write on the request file / File Read on the response file |
 
-Session resources are named using the client's validated UUID. Resource scoping reduces cross-session access, but Blob's container token does not isolate the two directions. Bootstrap credentials are bearer secrets for a shared namespace, not proof of a particular peer's identity. Protect them accordingly. SAS tokens issued by a listener on an `https` endpoint are restricted to HTTPS. Only a listener on a plain-`http` endpoint, such as a local emulator, issues tokens that also permit HTTP.
+Session resources are named using the client's validated UUID. Resource scoping reduces cross-session access, but Blob's container token does not isolate the two directions; the Files tokens are scoped to one file each. Bootstrap credentials are bearer secrets for a shared namespace, not proof of a particular peer's identity. Protect them accordingly. SAS tokens issued by a listener on an `https` endpoint are restricted to HTTPS. Only a listener on a plain-`http` endpoint, such as a local emulator, issues tokens that also permit HTTP.
 
 ## Lifetime and cleanup
 

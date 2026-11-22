@@ -19,7 +19,7 @@ successful logical driver calls:
 | --- | --- |
 | `GetWriteTransactionCount` | Writes, creation and outer batch requests |
 | `GetReadTransactionCount` | Reads, properties and Queue polls |
-| `GetListTransactionCount` | Blob list pages and Table query pages |
+| `GetListTransactionCount` | Blob and File list pages and Table query pages |
 | `GetDeleteTransactionCount` | Individual delete requests |
 
 Categories are exclusive. A Table cleanup batch counts as one outer write request;

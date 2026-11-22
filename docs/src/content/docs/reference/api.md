@@ -15,7 +15,7 @@ func Listen(network, address string, opts ...Option) (net.Listener, error)
 
 `Listen` is analogous to `net.Listen`. It starts a listener using the selected driver to discover incoming connection requests.
 
-- **network**: The driver type to use (e.g., `"azblob"`, `"azqueue"`, `"aztable"`).
+- **network**: The driver type to use (`"azblob"`, `"azqueue"`, `"aztable"` or `"azfile"`).
 - **address**: The endpoint understood by the selected driver (e.g., `https://account.blob.core.windows.net` for the Blob driver).
 - **opts**: Optional functional options to configure the listener.
 - **Returns**: A `net.Listener` implementation.
@@ -28,7 +28,7 @@ func Dial(network, address string, opts ...Option) (net.Conn, error)
 
 `Dial` is analogous to `net.Dial`. It establishes a connection to a remote `aznet.Listener` by performing a Noise handshake through the selected driver.
 
-- **network**: The driver type to use (e.g., `"azblob"`, `"azqueue"`, `"aztable"`).
+- **network**: The driver type to use (`"azblob"`, `"azqueue"`, `"aztable"` or `"azfile"`).
 - **address**: A URL provided by the server or generated via `azurl`.
 - **opts**: Optional functional options to configure the connection.
 - **Returns**: A `net.Conn` implementation.

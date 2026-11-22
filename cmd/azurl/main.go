@@ -13,12 +13,12 @@ import (
 )
 
 func main() {
-	driverFlag := flag.String("driver", "azblob", "The driver type (azblob, azqueue, aztable)")
+	driverFlag := flag.String("driver", "azblob", "The driver type (azblob, azqueue, aztable, azfile)")
 	urlFlag := flag.String("url", "http://localhost:10000/devstoreaccount1", "The service URL (e.g., account.blob.core.windows.net)")
 	accountFlag := flag.String("account", "devstoreaccount1", "The Azure Storage account name")
 	keyFlag := flag.String("key", "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==", "The Azure Storage account key")
-	handshakeFlag := flag.String("handshake", aznet.DefaultHandshakeEndpoint, "Handshake endpoint name (container/queue/table)")
-	tokenFlag := flag.String("token", aznet.DefaultTokenEndpoint, "Token endpoint name (container/queue/table)")
+	handshakeFlag := flag.String("handshake", aznet.DefaultHandshakeEndpoint, "Handshake endpoint name (container/queue/table/share)")
+	tokenFlag := flag.String("token", aznet.DefaultTokenEndpoint, "Token endpoint name (container/queue/table/share)")
 	expiryFlag := flag.Duration("expiry", 24*time.Hour, "SAS token expiry duration (e.g., 24h, 1h, 30m)")
 	envFlag := flag.Bool("env", false, "Use credentials from environment variables (AZURE_STORAGE_ACCOUNT, AZURE_STORAGE_ACCOUNT_KEY)")
 

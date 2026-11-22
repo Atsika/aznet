@@ -5,7 +5,7 @@ description: Learn how to implement a new transport driver for aznet.
 
 `aznet` is designed with a pluggable architecture. You can add support for new Azure services or even other cloud providers by implementing a set of core interfaces.
 
-The built-in Blob, Queue and Table drivers demonstrate different ordering, retry and reclamation strategies. A driver must satisfy the contracts below, not just compile against the interfaces.
+The built-in Blob, Queue, Table and Files drivers demonstrate different ordering, retry and reclamation strategies. A driver must satisfy the contracts below, not just compile against the interfaces.
 
 ## Architecture Overview
 

@@ -29,6 +29,7 @@ func TestBootstrapResponseClassification(t *testing.T) {
 		{"azblob", "container", "ContainerBeingDeleted", "ContainerAlreadyExists"},
 		{"azqueue", "queue", "QueueBeingDeleted", "QueueAlreadyExists"},
 		{"aztable", "table", "TableBeingDeleted", "TableAlreadyExists"},
+		{"azfile", "share", "ShareBeingDeleted", "ShareAlreadyExists"},
 	} {
 		t.Run(backend.network, func(t *testing.T) {
 			for _, tc := range []struct {
@@ -148,10 +149,10 @@ func TestBootstrapResponseClassification(t *testing.T) {
 // Exercise actual SDK calls for every session acquisition, including Blob's
 // append objects, and verify rollback targets session resources exclusively.
 func TestAdapterAcquisitionRollback(t *testing.T) {
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		stages := 2
-		if network == "azblob" {
-			stages = 3
+		if network == "azblob" || network == "azfile" {
+			stages = 3 // a container and two blobs, or a share and two files
 		}
 		for fail := 1; fail <= stages; fail++ {
 			t.Run(fmt.Sprintf("%s/acquisition%d", network, fail), func(t *testing.T) {
@@ -218,7 +219,7 @@ func TestAdapterAcquisitionRollback(t *testing.T) {
 					}
 				}
 				want := 4 // handshake + token + two session resources
-				if network == "azblob" {
+				if network == "azblob" || network == "azfile" {
 					want = 3
 				}
 				// Queue never posted a token, so has no receipt to delete one.
@@ -247,7 +248,7 @@ func sdkFailure(w http.ResponseWriter, network string, status int, code string) 
 }
 
 func TestAdapterCleanupContract(t *testing.T) {
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		for _, status := range []int{204, 403, 404} {
 			t.Run(fmt.Sprintf("%s/%d", network, status), func(t *testing.T) {
 				var mu sync.Mutex
@@ -294,7 +295,7 @@ func TestAdapterCleanupContract(t *testing.T) {
 					}
 				}
 				want := 4
-				if network == "azblob" {
+				if network == "azblob" || network == "azfile" {
 					want = 3
 				}
 				mu.Lock()
@@ -308,7 +309,7 @@ func TestAdapterCleanupContract(t *testing.T) {
 }
 
 func writeDeleteSuccess(w http.ResponseWriter, network, path string) {
-	if network == "azblob" && !strings.Contains(path, "/handshake/") && !strings.Contains(path, "/token/") {
+	if network == "azfile" || network == "azblob" && !strings.Contains(path, "/handshake/") && !strings.Contains(path, "/token/") {
 		w.WriteHeader(202)
 	} else {
 		w.WriteHeader(204)

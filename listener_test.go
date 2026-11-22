@@ -219,7 +219,7 @@ func tokenExpiry(t *testing.T, token string) time.Time {
 }
 
 func TestCredentialDurationsAndExactSessionExpiry(t *testing.T) {
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		t.Run(network, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("Content-Type", "application/json")

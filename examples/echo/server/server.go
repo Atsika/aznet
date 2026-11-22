@@ -8,7 +8,7 @@ import (
 	"github.com/atsika/aznet"
 )
 
-// Driver to use (azblob, azqueue, aztable)
+// Driver to use (azblob, azqueue, aztable, azfile)
 var driver = "azblob"
 
 // Blob URL

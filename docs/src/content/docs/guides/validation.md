@@ -34,6 +34,20 @@ GOOS=js GOARCH=wasm go build ./...
 
 These commands alone skip external-service tests. Use the [Azurite setup](/guides/azurite) for the opt-in SDK suite. Live tests need authorized, isolated test namespaces and independent cleanup verification; do not run destructive cleanup against a shared bootstrap namespace.
 
+## Azure Files
+
+The `azfile` driver was added after the validation above and is not covered by it. Its tests use an in-memory model of the Files REST API. `TestLiveFileSession` has passed against a real Azure storage account. To repeat the check against your own account, write a JSON file with an `azfile` entry and run it:
+
+```json
+{"listeners": [{"driver": "azfile", "address": "https://ACCOUNT.file.core.windows.net", "storage_account": "ACCOUNT", "storage_account_key": "KEY"}]}
+```
+
+```bash
+AZNET_LIVE_CONFIG=/path/to/config.json go test -race -count=1 -run '^TestLiveFileSession$' -v .
+```
+
+The test creates UUID-named bootstrap shares, echoes a little over 64 MiB through one session so the files also grow, and deletes what it created.
+
 ## Upgrade requirements
 
 - Custom drivers and wrappers must implement sequence-aware `WriteRaw(ctx, seq, data)`, preserve optional capabilities and satisfy the [retry/body/cleanup contract](/guides/developing-drivers#migration-checklist).
