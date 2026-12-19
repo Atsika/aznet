@@ -6,6 +6,10 @@ AGENTS.md
 .DS_Store/
 .cursor/
 .claude/
+.codex/
+.agents/
+.gemini/
+.aider*
 .vscode/
 
 # Local agent guidance, planning, and review artifacts

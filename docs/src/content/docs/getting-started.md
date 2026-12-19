@@ -76,6 +76,7 @@ Pass the same `-driver` to both processes and use the matching server endpoint:
 | `azblob` | `http://127.0.0.1:10000/devstoreaccount1` | `https://ACCOUNT.blob.core.windows.net` |
 | `azqueue` | `http://127.0.0.1:10001/devstoreaccount1` | `https://ACCOUNT.queue.core.windows.net` |
 | `aztable` | `http://127.0.0.1:10002/devstoreaccount1` | `https://ACCOUNT.table.core.windows.net` |
+| `azfile` | not available: Azurite has no Azure Files | `https://ACCOUNT.file.core.windows.net` |
 
 For example, the server uses `-driver azqueue -listen http://127.0.0.1:10001/devstoreaccount1`, and the client uses `-driver azqueue`. Generate a fresh URL for each server run.
 
@@ -83,7 +84,7 @@ For example, the server uses `-driver azqueue -listen http://127.0.0.1:10001/dev
 
 Use a storage account with the selected service, allow authorized network access from both endpoints, and set the server's `AZURE_STORAGE_ACCOUNT` and `AZURE_STORAGE_ACCOUNT_KEY` to its credentials. Replace the local `-listen` URL using the table above. The client still needs only the generated URL and matching driver/namespace, not the account key.
 
-Standard general-purpose v2 supports all three services. Premium Blob is not required. Anonymous public Blob access is not required either. See [driver selection](/drivers/overview) and [security and authorization](/core-concepts/security) before deployment. Use a dedicated demo namespace: the example removes it when done.
+Standard general-purpose v2 supports all four services. Premium Blob is not required. Anonymous public Blob access is not required either. See [driver selection](/drivers/overview) and [security and authorization](/core-concepts/security) before deployment. Use a dedicated demo namespace: the example removes it when done.
 
 ## Use aznet in your application
 

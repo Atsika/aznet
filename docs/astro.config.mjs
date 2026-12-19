@@ -60,6 +60,7 @@ export default defineConfig({
             { label: "Blob", slug: "drivers/azblob" },
             { label: "Queue", slug: "drivers/azqueue" },
             { label: "Table", slug: "drivers/aztable" },
+            { label: "Files", slug: "drivers/azfile" },
           ],
         },
         {

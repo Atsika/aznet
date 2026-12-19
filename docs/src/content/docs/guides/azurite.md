@@ -48,6 +48,8 @@ address := "http://localhost:10002/devstoreaccount1"
 listener, _ := aznet.Listen("aztable", address)
 ```
 
+Azurite does not implement Azure Files, so the [`azfile` driver](/drivers/azfile) needs a real storage account.
+
 :::tip
 If you prefer embedding credentials in the URL, ensure the Storage Key is **URL-encoded** (e.g., replace `/` with `%2F`).
 :::

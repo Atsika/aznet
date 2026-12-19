@@ -12,7 +12,7 @@ The older `examples/echo` program is useful for manual interactive exploration. 
 A simple demonstration of bi-directional communication. The client sends lines of text to the server, which echoes them back.
 
 - **Location**: `examples/echo/`
-- **Driver**: Demonstrates usage with `azblob`, `azqueue`, and `aztable`.
+- **Driver**: Demonstrates usage with `azblob`, `azqueue`, and `aztable`. `azfile` works the same way but needs a real storage account.
 
 ## Metrics Collection
 

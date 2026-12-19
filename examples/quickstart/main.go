@@ -19,7 +19,7 @@ import (
 const message = "hello aznet\n"
 
 func main() {
-	driver := flag.String("driver", "azblob", "azblob, azqueue or aztable")
+	driver := flag.String("driver", "azblob", "azblob, azqueue, aztable or azfile")
 	listen := flag.String("listen", "", "server endpoint; omit for client mode using AZNET_URL")
 	namespace := flag.String("namespace", "aznetdemo", "exclusive demo namespace; use the same value on both sides")
 	flag.Parse()

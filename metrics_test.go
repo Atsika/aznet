@@ -17,7 +17,7 @@ import (
 )
 
 func TestSDKRequestAttemptsIncludeRetriesAndFailures(t *testing.T) {
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		t.Run(network, func(t *testing.T) {
 			var requests atomic.Int64
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -86,12 +86,12 @@ func TestSDKRequestAttemptsIncludeRetriesAndFailures(t *testing.T) {
 }
 
 func TestSDKMetricsEmptyPollPaginationAndCleanup(t *testing.T) {
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		t.Run(network, func(t *testing.T) {
 			var gets atomic.Int64
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.Method == http.MethodDelete {
-					if network != "azblob" {
+					if network != "azblob" && network != "azfile" {
 						w.WriteHeader(204)
 					} else {
 						w.WriteHeader(202)
@@ -115,6 +115,13 @@ func TestSDKMetricsEmptyPollPaginationAndCleanup(t *testing.T) {
 						marker = "next"
 					}
 					fmt.Fprintf(w, `<EnumerationResults><Blobs></Blobs><NextMarker>%s</NextMarker></EnumerationResults>`, marker)
+				case "azfile":
+					w.Header().Set("Content-Type", "application/xml")
+					marker := ""
+					if n == 1 {
+						marker = "next"
+					}
+					fmt.Fprintf(w, `<EnumerationResults><Entries></Entries><NextMarker>%s</NextMarker></EnumerationResults>`, marker)
 				case "azqueue":
 					w.Header().Set("Content-Type", "application/xml")
 					fmt.Fprint(w, `<QueueMessagesList></QueueMessagesList>`)
@@ -185,7 +192,7 @@ func TestSDKMetricsEmptyPollPaginationAndCleanup(t *testing.T) {
 
 func TestSDKMetricsSASBootstrapAndSessionPolls(t *testing.T) {
 	t.Setenv("AZURE_STORAGE_ACCOUNT_KEY", "")
-	for _, network := range []string{"azblob", "azqueue", "aztable"} {
+	for _, network := range []string{"azblob", "azqueue", "aztable", "azfile"} {
 		t.Run(network, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.Method != http.MethodGet {
@@ -196,6 +203,15 @@ func TestSDKMetricsSASBootstrapAndSessionPolls(t *testing.T) {
 					w.Header().Set("Content-Type", "application/xml")
 					if r.URL.Query().Get("comp") == "list" {
 						fmt.Fprint(w, `<EnumerationResults><Blobs></Blobs><NextMarker></NextMarker></EnumerationResults>`)
+					} else {
+						w.Header().Set("x-ms-error-code", "InvalidRange")
+						w.WriteHeader(416)
+						fmt.Fprint(w, `<Error><Code>InvalidRange</Code></Error>`)
+					}
+				case "azfile":
+					w.Header().Set("Content-Type", "application/xml")
+					if r.URL.Query().Get("comp") == "list" {
+						fmt.Fprint(w, `<EnumerationResults><Entries></Entries><NextMarker></NextMarker></EnumerationResults>`)
 					} else {
 						w.Header().Set("x-ms-error-code", "InvalidRange")
 						w.WriteHeader(416)

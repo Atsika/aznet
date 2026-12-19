@@ -26,7 +26,7 @@ azurl [-driver <type>] -url <url> -account <account> -key <key> [options]
 
 | Flag         | Description                                                                                                             |
 | :----------- | :---------------------------------------------------------------------------------------------------------------------- |
-| `-driver`    | The driver type (`azblob`, `azqueue`, or `aztable`). (default: `azblob`)                                                |
+| `-driver`    | The driver type (`azblob`, `azqueue`, `aztable`, or `azfile`). (default: `azblob`)                                                |
 | `-url`       | The service URL (e.g., `https://mystorage.blob.core.windows.net`). (default: `http://localhost:10000/devstoreaccount1`) |
 | `-account`   | The Azure Storage account name. (default: `devstoreaccount1`)                                                           |
 | `-key`       | The Azure Storage account key. (default: Azurite master key)                                                            |

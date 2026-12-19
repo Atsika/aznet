@@ -210,7 +210,7 @@ func (p *requestMetricsPolicy) Do(req *policy.Request) (*http.Response, error) {
 	attempt.Failed = err != nil || attempt.StatusCode >= 400
 	if p.metrics != nil {
 		switch {
-		case attempt.Operation == "ListBlobs" || attempt.Operation == "QueryEntities":
+		case attempt.Operation == "ListBlobs" || attempt.Operation == "ListFiles" || attempt.Operation == "QueryEntities":
 			p.metrics.IncrementListTransaction()
 		case attempt.Method == http.MethodGet || attempt.Method == http.MethodHead:
 			p.metrics.IncrementReadTransaction()
@@ -225,6 +225,10 @@ func (p *requestMetricsPolicy) Do(req *policy.Request) (*http.Response, error) {
 	}
 	return resp, err
 }
+
+// fileDriverName lives here because azfile.go is excluded from the platforms
+// the Azure Files SDK does not build on.
+const fileDriverName = "azfile"
 
 func requestOperation(driver string, r *http.Request, resourceOffset int) string {
 	q := r.URL.Query()
@@ -251,6 +255,31 @@ func requestOperation(driver string, r *http.Request, resourceOffset int) string
 			return "PutBlob"
 		case http.MethodHead:
 			return "GetBlobProperties"
+		}
+	case fileDriverName:
+		switch q.Get("comp") {
+		case "list":
+			return "ListFiles"
+		case "range":
+			return "PutRange"
+		case "properties":
+			return "SetFileProperties"
+		}
+		if q.Get("restype") == "share" {
+			if r.Method == http.MethodDelete {
+				return "DeleteShare"
+			}
+			return "CreateShare"
+		}
+		switch r.Method {
+		case http.MethodGet:
+			return "DownloadFile"
+		case http.MethodDelete:
+			return "DeleteFile"
+		case http.MethodPut:
+			return "CreateFile"
+		case http.MethodHead:
+			return "GetFileProperties"
 		}
 	case queueDriverName:
 		parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
